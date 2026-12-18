@@ -84,7 +84,10 @@ install: hop
 	install -Dm755 hop "$(DESTDIR)$(PREFIX)/bin/hop"
 	install -Dm644 docs/hop.1 "$(DESTDIR)$(PREFIX)/share/man/man1/hop.1"
 	install -Dm644 docs/hop.desktop "$(DESTDIR)$(PREFIX)/share/applications/hop.desktop"
-	install -Dm644 docs/hop-icon.png "$(DESTDIR)$(PREFIX)/share/icons/hicolor/512x512/apps/hop.png"
+	for size in 16x16 22x22 32x32 48x48 64x64 128x128 256x256 512x512; do \
+		install -Dm644 docs/icons/$$size/apps/hop.png \
+			"$(DESTDIR)$(PREFIX)/share/icons/hicolor/$$size/apps/hop.png"; \
+	done
 	install -Dm644 LICENSE "$(DESTDIR)$(PREFIX)/share/licenses/hop/LICENSE"
 	install -Dm644 examples/config "$(DESTDIR)$(PREFIX)/share/doc/hop/config"
 	install -Dm644 examples/hop.conf "$(DESTDIR)$(PREFIX)/share/doc/hop/examples/hop.conf"
@@ -95,7 +98,7 @@ install: hop
 uninstall:
 	rm -f "$(DESTDIR)$(PREFIX)/bin/hop" "$(DESTDIR)$(PREFIX)/share/man/man1/hop.1" \
 		"$(DESTDIR)$(PREFIX)/share/applications/hop.desktop" \
-		"$(DESTDIR)$(PREFIX)/share/icons/hicolor/512x512/apps/hop.png" \
+		$(foreach size,16x16 22x22 32x32 48x48 64x64 128x128 256x256 512x512,$(DESTDIR)$(PREFIX)/share/icons/hicolor/$(size)/apps/hop.png) \
 		"$(DESTDIR)$(PREFIX)/share/licenses/hop/LICENSE" "$(DESTDIR)$(PREFIX)/share/doc/hop/config" \
 		"$(DESTDIR)$(PREFIX)/share/doc/hop/examples/hop.conf" \
 		"$(DESTDIR)$(PREFIX)/share/doc/hop/README.md" \

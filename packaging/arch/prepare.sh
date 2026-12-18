@@ -26,7 +26,7 @@ tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
 	--mode='u=rwX,go=rX' --transform="s,^,hop-$version/," -cf - \
 	LICENSE README.md CHANGELOG.md ARCHITECTURE.md ROADMAP.md Makefile \
 	main.ha +test.ha {bench,config,display,input,local,pty,render,terminal}/*.ha \
-	bindings/*.c bindings/*.h docs/hop.1 docs/hop.desktop docs/guide.md docs/hop.png docs/hop-icon.png \
+	bindings/*.c bindings/*.h docs/hop.1 docs/hop.desktop docs/guide.md docs/hop.png docs/icons/*/apps/hop.png \
 	examples/config examples/hop.conf integration/hop.* \
 	build/{xdg-shell,decoration,layer}.xml | gzip -n >"$out/$archive.tmp"
 mv "$out/$archive.tmp" "$out/$archive"

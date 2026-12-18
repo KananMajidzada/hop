@@ -6,7 +6,7 @@ use os;
 use strconv;
 use strings;
 
-// Borrowed settings strings live in this buffer or in os::args.
+// Keep the old strings until the new config has passed validation.
 let banks: [2][65537]u8 = [[0...]...];
 let bank: size = 0;
 export let custom: str = "";

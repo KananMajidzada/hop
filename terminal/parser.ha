@@ -18,7 +18,7 @@ export fn feed(s: *screen, data: []u8) void = {
 		const b = data[i];
 		if (p.mode == state::TEXT && p.have == 0 && b >= 32 && b < 127 &&
 			!s.pending && !s.insertmode && !s.graphics) {
-			// Fill a contiguous printable run without entering the decoder.
+			// Printable ASCII can skip the UTF-8 decoder.
 			let c = &s.cur;
 			const line = s.lines[c.y];
 			s.dirty[c.y] = 3;

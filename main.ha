@@ -374,7 +374,7 @@ fn run(args: []str, cfg: config::settings, overrides: []str) int = {
 			poll::pollfd { fd = input::reader, events = readable, ... },
 			poll::pollfd { fd = input::writer, events = writable, ... },
 			poll::pollfd { fd = signals, events = readable, ... },
-			// Consume the one-shot Git result after its writer has closed.
+			// POLLHUP tells us Git has finished writing.
 			poll::pollfd { fd = render::gitfd, events = 0, ... },
 			poll::pollfd { fd = pty::source(&spare), events = readable, ... },
 			poll::pollfd { fd = spare.watch, events = readable, ... },

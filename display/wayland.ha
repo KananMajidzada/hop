@@ -88,8 +88,7 @@ export fn reload(pref: str, name: str) void = {
 	refresh();
 };
 
-// The state and decoration events preceding xdg_surface.configure describe
-// a single transaction. Never draw a second frame over a server frame.
+// Apply the window state and decoration mode together at xdg_surface.configure.
 export @symbol("hop_configure") fn configure(x: int, y: int, states: uint,
 		caps: uint, decoration: uint) void = {
 	const wasfixed = fullscreen || maximized;

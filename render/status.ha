@@ -97,8 +97,7 @@ fn link(pid: rt::pid_t, name: str) str = {
 	};
 };
 
-// A nested interactive shell takes the foreground process group. Keep
-// the shell label when an ordinary foreground job (e.g. Vim) runs.
+// Follow nested shells, but don't replace the shell name with "vim".
 export fn launched(p: *pty::child, force: bool = false) void = {
 	if (!shown || zen) return;
 	let pid = pty::foreground(p);

@@ -88,6 +88,8 @@ install: hop
 	install -Dm644 examples/config "$(DESTDIR)$(PREFIX)/share/doc/hop/config"
 	install -Dm644 examples/hop.conf "$(DESTDIR)$(PREFIX)/share/doc/hop/examples/hop.conf"
 	install -Dm644 README.md "$(DESTDIR)$(PREFIX)/share/doc/hop/README.md"
+	install -Dm644 docs/guide.md "$(DESTDIR)$(PREFIX)/share/doc/hop/docs/guide.md"
+	install -Dm644 docs/hop.png "$(DESTDIR)$(PREFIX)/share/doc/hop/docs/hop.png"
 	install -Dm644 integration/hop.* -t "$(DESTDIR)$(PREFIX)/share/doc/hop/integration"
 uninstall:
 	rm -f "$(DESTDIR)$(PREFIX)/bin/hop" "$(DESTDIR)$(PREFIX)/share/man/man1/hop.1" \
@@ -95,6 +97,8 @@ uninstall:
 		"$(DESTDIR)$(PREFIX)/share/licenses/hop/LICENSE" "$(DESTDIR)$(PREFIX)/share/doc/hop/config" \
 		"$(DESTDIR)$(PREFIX)/share/doc/hop/examples/hop.conf" \
 		"$(DESTDIR)$(PREFIX)/share/doc/hop/README.md" \
+		"$(DESTDIR)$(PREFIX)/share/doc/hop/docs/guide.md" \
+		"$(DESTDIR)$(PREFIX)/share/doc/hop/docs/hop.png" \
 		$(addprefix "$(DESTDIR)$(PREFIX)/share/doc/hop/",$(wildcard integration/hop.*))
 clean:
 	rm -rf .cache hop build/bench build/*.o build/libhop.a build/xdg-shell.[ch] build/decoration.[ch] build/layer.[ch]

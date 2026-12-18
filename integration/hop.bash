@@ -1,4 +1,4 @@
-# Source once in interactive Bash. Do not replace a user's DEBUG trap.
+# PS0 lets us leave any existing DEBUG trap alone.
 [[ $- == *i* && ! ${_hop_loaded-} ]] || return
 _hop_loaded=1
 _hop_prompt() {

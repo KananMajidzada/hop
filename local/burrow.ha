@@ -44,8 +44,8 @@ fn transfer(fd: int, p: *pty::child) bool = {
 	};
 };
 
-// Only the owner reads the master. The GUI receives a duplicate for
-// keyboard writes and TIOCSWINSZ; its socket carries the live output.
+// Only the session owner reads the PTY. The window writes and resizes
+// through its copy of the fd and reads output from the socket.
 fn serve(ep: *endpoint, args: []str) void = {
 	defer close(ep);
 	signal::ignore(signal::sig::PIPE);

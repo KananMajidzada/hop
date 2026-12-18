@@ -42,7 +42,7 @@ export fn cancelsearch() void = {
 	redraw = true;
 };
 
-// OSC alone cannot establish that an interactive shell owns the prompt.
+// Any program can send OSC, so check who's running before pasting.
 fn prompt(s: *terminal::screen) bool = {
 	const p = child as *pty::child;
 	if (!s.ready || !s.paste || s.alt || pty::busy(p)) return false;

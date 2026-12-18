@@ -1,7 +1,7 @@
-# Publishing hop 0.1.0
+# Packaging hop for Arch
 
-The Arch package is `hop-terminal` because the AUR already has an
-unrelated `hop` package. The executable and manual are both `hop`.
+The name `hop` is taken on the AUR, so the package is `hop-terminal`.
+Run it with `hop`.
 
 Run from the hop checkout with the three verified protocol XML files
 in `build/`. For a new checkout without the system xdg-shell XML, use
@@ -24,26 +24,10 @@ local source file and is **not** suitable for AUR submission.
 
 ## GitHub
 
-The public repository is `https://github.com/KananMajidzada/hop`. Review
-`git status`, `git remote -v` and `git tag` before publishing. For a new
-checkout with no commits, configure your author identity and prepare the
-initial release as follows. Skip these setup steps if already done:
+Push the branch and release tag:
 
 ```sh
-git add .gitignore ARCHITECTURE.md CHANGELOG.md LICENSE Makefile README.md ROADMAP.md \
-  main.ha +test.ha bench bindings config display docs examples input integration \
-  local packaging pty render terminal
-git diff --cached --stat
-git commit -m 'Release hop 0.1.0'
-git branch -M main
-git tag -a v0.1.0 -m 'hop 0.1.0'
-git remote add origin https://github.com/KananMajidzada/hop.git
-```
-
-Publish from an authenticated checkout:
-
-```sh
-git push -u origin main
+git push origin main
 git push origin v0.1.0
 ```
 
@@ -120,7 +104,7 @@ cd build/aur-hop-terminal
 makepkg --verifysource
 makepkg --cleanbuild
 git add PKGBUILD .SRCINFO
-git commit -m 'Initial release: hop-terminal 0.1.0-1'
+git commit -m 'Package hop 0.1.0'
 git push origin master
 ```
 

@@ -8,7 +8,7 @@ use unix::poll;
 use unix::tty;
 use unix::signal;
 
-// Borrowed from the window's current settings. Existing PTYs keep their shell.
+// Used when a window starts. Shells already running keep their own.
 export let shellpath: str = "auto";
 
 export fn window(args: []str) void = {

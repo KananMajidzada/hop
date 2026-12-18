@@ -1,4 +1,4 @@
-// Project the nested FT_Face and FT_GlyphSlot records into a small ABI.
+// Keep FreeType's struct layout out of the Hare renderer.
 #include <fontconfig/fontconfig.h>
 #include <ft2build.h>
 #include FT_FREETYPE_H

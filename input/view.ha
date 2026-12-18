@@ -9,7 +9,7 @@ let point: size = 0;
 let start: size = 0;
 let anchored: bool = false;
 
-// Logical row IDs keep anchors stable while the PTY keeps producing output.
+// Anchor to the row, not its position on screen. Output can still scroll.
 def stride: size = 1024;
 
 fn joined(line: []terminal::cell) bool =

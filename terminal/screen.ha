@@ -127,8 +127,8 @@ export fn historylimit(s: *screen, limit: size) void = {
 	invalidate(s);
 };
 
-// Ring entries retain their original width. Enforce a second limit on
-// allocated cells even if a very wide window has a large line limit.
+// History keeps each row's original width. Cap cells as well as lines
+// so a very wide window can't use up memory.
 fn remember(s: *screen, line: []cell) []cell = {
 	s.serial += 1;
 	let old = s.hist[s.head];
@@ -265,7 +265,7 @@ fn shift(s: *screen, right: bool, amount: size) void = {
 	s.dirty[s.cur.y] = 3;
 };
 
-// A double-width leader and its continuation must survive edits as a pair.
+// Editing either half of a wide character clears both cells.
 fn repair(line: []cell) void = {
 	for (let x = 0z; x < len(line); x += 1) {
 		if (line[x].flags & doublecell != 0) {
@@ -303,7 +303,7 @@ fn put(s: *screen, ch: rune) void = {
 	let line = s.lines[c.y];
 	unlinkcell(line, c.x);
 	if (wide && c.x + 1 < s.w) {
-		// A newly written leader may itself replace an old leader.
+		// The second cell might start another wide character.
 		if (line[c.x + 1].flags & doublecell != 0) unlinkcell(line, c.x + 1);
 	};
 	line[c.x] = c.pen;

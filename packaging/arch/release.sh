@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stage signed assets for one GitHub release. Never upload or push.
+# Sign the files for a GitHub release.
 set -euo pipefail
 export LC_ALL=C
 if [[ $# != 1 || ! $1 =~ ^[[:xdigit:]]{40}$ ]]; then
@@ -28,7 +28,7 @@ gpg --armor --export-options export-minimal --export "$key" >hop-signing-key.asc
 [[ -s hop-signing-key.asc ]]
 sign "$pkg"
 repo-add hop-terminal.db.tar.gz "$pkg"
-# GitHub release assets must be regular files, not repo-add symlinks.
+# GitHub needs real files in place of repo-add's symlinks.
 for suffix in db files; do
 	mv -fT "hop-terminal.$suffix.tar.gz" "hop-terminal.$suffix"
 	sign "hop-terminal.$suffix"

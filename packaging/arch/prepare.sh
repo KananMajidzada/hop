@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run from the project root. No network writes or Git configuration changes.
+# Run from the project root.
 set -euo pipefail
 version=0.1.0
 archive="hop-$version.tar.gz"
@@ -15,7 +15,7 @@ elif [[ $# != 0 ]]; then
 	exit 2
 fi
 
-# Include the pinned protocol definitions so makepkg never fetches build inputs.
+# Bundle the XML so makepkg can build offline.
 sha256sum --check <<'EOF'
 9d9e27038ca722f159a361293f8c6cd270dab907ab52de5b8ecfbb8d6b9651c2  build/xdg-shell.xml
 73101094eedd2295ac48972a2562d6f99881fee68f3d4d403675837434ab7c70  build/decoration.xml
@@ -26,7 +26,7 @@ tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
 	--mode='u=rwX,go=rX' --transform="s,^,hop-$version/," -cf - \
 	LICENSE README.md CHANGELOG.md ARCHITECTURE.md ROADMAP.md Makefile \
 	main.ha +test.ha {bench,config,display,input,local,pty,render,terminal}/*.ha \
-	bindings/*.c bindings/*.h docs/hop.1 docs/hop.desktop \
+	bindings/*.c bindings/*.h docs/hop.1 docs/hop.desktop docs/guide.md docs/hop.png \
 	examples/config examples/hop.conf integration/hop.* \
 	build/{xdg-shell,decoration,layer}.xml | gzip -n >"$out/$archive.tmp"
 mv "$out/$archive.tmp" "$out/$archive"

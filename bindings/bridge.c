@@ -1,4 +1,4 @@
-// Generated Wayland requests are static inline; keep listener ABI here.
+// Hare can't call the generated static inline requests directly.
 #include <errno.h>
 #include <string.h>
 #include <wayland-client.h>

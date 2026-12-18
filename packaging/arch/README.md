@@ -48,8 +48,12 @@ for `v0.1.0`. Attach **every file** in the newly printed `release.XXXXXX`
 directory, without renaming or zipping. This includes the exact source
 archive with bundled protocols, the binary, databases, public key, checksums
 and signatures. Mark it latest, not a prerelease. Repeat for future versions
-using the same signing key. Publish the expected fingerprint independently.
-GitHub's automatic source archives do not include the pinned XML files.
+using the same signing key. GitHub's automatic source archives do not
+include the pinned XML files.
+
+The 0.1.0 release is already published. Its signing key fingerprint is
+`15CBF8E46E8F3C0CE4399577A60E898D01FB0F2A`. Check it through another
+channel before trusting the key.
 
 ## Pacman without the AUR
 
@@ -64,16 +68,15 @@ After publication users can download the `.pkg.tar.zst` asset from the
 `sudo pacman -U ./hop-terminal-0.1.0-1-x86_64.pkg.tar.zst` in that directory.
 Repeat with a newer package to upgrade. Remove with `sudo pacman -R hop-terminal`.
 
-### One-time client setup after publication
+### One-time client setup
 
-Download the public key and compare its full fingerprint against the
-maintainer's independently published fingerprint before trusting it:
+Download the key, check its fingerprint against the one above, then trust it:
 
 ```sh
 curl -fLO https://github.com/KananMajidzada/hop/releases/latest/download/hop-signing-key.asc
 gpg --show-keys --fingerprint hop-signing-key.asc
 sudo pacman-key --add hop-signing-key.asc
-sudo pacman-key --lsign-key VERIFIED_PRIMARY_FINGERPRINT
+sudo pacman-key --lsign-key 15CBF8E46E8F3C0CE4399577A60E898D01FB0F2A
 ```
 
 Append the contents of [hop-terminal.conf](hop-terminal.conf) to
@@ -88,7 +91,7 @@ paru -S hop-terminal
 
 Start `hop` or read `man hop`. Normal system upgrades will pick up future
 versions. To unsubscribe, remove the `[hop-terminal]` section and remove
-the key with `sudo pacman-key --delete VERIFIED_PRIMARY_FINGERPRINT`
+the key with `sudo pacman-key --delete 15CBF8E46E8F3C0CE4399577A60E898D01FB0F2A`
 if it is not used elsewhere.
 
 ## AUR

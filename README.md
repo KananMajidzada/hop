@@ -18,6 +18,9 @@ make
 
 To install it for your user, run `make install PREFIX="$HOME/.local"`.
 
+Arch users can install the package with `sudo pacman -S hop-terminal` after
+the one-time setup in [packaging/arch/README.md](packaging/arch/README.md).
+
 ## Settings
 
 hop reads `~/.config/hop/config`. For example, if you want your usual

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=hop
+GenericName=Terminal Emulator
+Comment=Open a native Wayland terminal
+TryExec=hop
+Exec=hop
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupWMClass=hop

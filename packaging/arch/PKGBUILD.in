@@ -1,0 +1,32 @@
+pkgname=hop-terminal
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='A small, fast Wayland terminal emulator written in Hare'
+arch=('x86_64')
+url='@URL@'
+license=('MIT')
+depends=('bash' 'fontconfig' 'freetype2' 'glibc' 'libxkbcommon' 'wayland')
+makedepends=('hare>=0.26' 'harec' 'qbe')
+optdepends=('git: branch name in the status bar'
+            'ttf-dejavu: monospace font')
+conflicts=('hop')
+source=("@SOURCE@")
+sha256sums=('@SHA256@')
+
+build() {
+	cd "hop-$pkgver"
+	make FLAGS=-R XML=build/xdg-shell.xml DECOR=build/decoration.xml
+}
+
+check() {
+	cd "hop-$pkgver"
+	make check XML=build/xdg-shell.xml DECOR=build/decoration.xml
+}
+
+package() {
+	cd "hop-$pkgver"
+	make install PREFIX=/usr DESTDIR="$pkgdir" XML=build/xdg-shell.xml DECOR=build/decoration.xml
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	rm "$pkgdir/usr/share/licenses/hop/LICENSE"
+	rmdir "$pkgdir/usr/share/licenses/hop"
+}

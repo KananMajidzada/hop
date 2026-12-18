@@ -1,0 +1,132 @@
+.TH HOP 1 "December 2026" "hop 0.1.0"
+.SH NAME
+hop \- a small, fast Wayland terminal emulator written in Hare
+.SH SYNOPSIS
+.B hop
+.RB [ \-\-config " path" ]
+.RB [ \-\-decorations= "auto|server|client|none" ]
+.RB [ \-o " key=value" "] ..."
+.RB [ \-e " command " "[args ...]]"
+.br
+.B hop
+.RB [ \-\-config " path" ]
+.RB { \-\-check-config | \-\-print-defaults | \-\-list-keys }
+.br
+.B hop
+.RI [ options ]
+.B \-\-toggle-dropdown
+.br
+.B hop
+.RI [ options ]
+.RB { \-\-burrow | \-\-start-session | \-\-attach | \-\-stop-session }
+.I name
+.br
+.B hop \-\-list-sessions
+.SH DESCRIPTION
+Hare handles terminal emulation, rendering, input and pseudoterminals.
+Small C bindings connect hop to Wayland, FreeType and Fontconfig.
+.PP
+Start Bash in a native Wayland window. The initial size is 100 columns
+by 30 rows unless the compositor supplies another size.
+The default Onyx theme displays white text on black, including ANSI
+and true-color output, with a thin blinking cursor.
+Use a different theme to see application colors.
+.SH EXAMPLES
+.TP
+.B hop \-e bash \-\-norc
+Start Bash without reading its interactive startup file.
+.TP
+.B hop \-o status-bar-visible=true \-o font-size=14
+Show the status row and use 14-point text for this window.
+.TP
+.B hop \-o theme=bunix
+Show application colors without editing the configuration.
+.TP
+.B hop \-o burrow=true \-\-burrow work
+Create or reconnect to session work. Press Ctrl+Shift+U to detach.
+.SH OPTIONS
+.TP
+.B \-\-config PATH
+Use PATH for startup and reload. No configuration is written.
+.TP
+.B \-\-check-config
+Validate settings and active shortcuts without starting Wayland.
+.TP
+.B \-\-print-defaults
+Print default settings.
+.TP
+.B \-\-list-keys
+List active bindings.
+.TP
+.B \-\-toggle-dropdown
+Show or hide a separate window when dropdown=true.
+.TP
+.B \-\-burrow NAME
+Create or attach a persistent session when burrow=true.
+.TP
+.B \-\-start-session NAME
+Start a detached session. Requires burrow=true.
+.TP
+.B \-\-attach NAME
+Connect to an existing session. Requires burrow=true.
+.TP
+.B \-\-list-sessions
+List local sessions.
+.TP
+.B \-\-stop-session NAME
+End a session and its shell.
+.TP
+.B \-\-decorations=auto|server|client|none
+Prefer server decorations with a client fallback (auto or server),
+request the built-in title bar (client), or hide it (none).
+.TP
+.BR \-e " command [args ...]"
+Execute the remaining arguments directly instead of the shell.
+.TP
+.BR \-o ", " \-\-override " key=value"
+Override a configuration entry. Repeat before \-e.
+.TP
+.B \-\-version
+Print the version.
+.TP
+.BR \-h ", " \-\-help
+Print usage.
+.SH FILES
+.B $XDG_CONFIG_HOME/hop/config
+or
+.BR ~/.config/hop/config .
+Use one key=value per line. Lines starting with # are comments.
+Set shell to an executable path or auto. Set theme to onyx, meadow,
+paper, amber, phosphor or bunix.
+Keys include font, font-size (5 to 72 points), padding (0 to 128),
+scrollback (0 to 100000), cursor-style (block, bar, underline),
+cursor-blink (true, false), opacity (0 to 1), background, foreground,
+cursor, cursor-text, selection, color0 through color15, title and decorations.
+Colors use #RRGGBB.
+Send SIGUSR1 to reload settings and reset zoom. Command-line overrides
+remain in effect. If validation fails, the previous settings stay active.
+.SH KEYS
+Ctrl+Shift+C/V copy and paste. Shift+PageUp/PageDown scroll.
+Ctrl+Shift+Plus, Ctrl+Minus and Ctrl+0 enlarge, reduce and reset text.
+Ctrl+Shift+N starts another window. F11 toggles fullscreen.
+Ctrl+Shift+B toggles the minimal status row. Ctrl+Shift+R reloads
+atomically. Run
+.B hop \-\-list-keys
+to see active shortcuts for the current configuration.
+.PP
+With splits=true, Ctrl+Shift+D splits right and Ctrl+Shift+E splits below.
+Ctrl+Shift+Left/Right switches panes, Ctrl+Alt+arrows resize the divider,
+and Ctrl+Shift+W closes the focused pane.
+.PP
+With quick-copy=true, press Ctrl+Shift+Y, move with arrows or hjkl,
+press Space to anchor and Enter to copy. Escape cancels.
+With peek=true, Ctrl+Shift+P browses scrollback until Escape.
+.SH ENVIRONMENT
+WAYLAND_DISPLAY selects the compositor. The default shell is /bin/bash.
+With shell=auto, SHELL selects the program, falling back to /bin/sh.
+XDG_RUNTIME_DIR holds the private dropdown and Burrow sockets.
+.SH EXIT STATUS
+Returns the command's status, or 128 plus its terminating signal.
+.SH SEE ALSO
+.BR bash (1),
+.BR man (1)

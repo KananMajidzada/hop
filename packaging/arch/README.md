@@ -60,12 +60,12 @@ channel before trusting the key.
 From this checkout, install the built package directly:
 
 ```sh
-sudo pacman -U ./build/arch/hop-terminal-0.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./build/arch/hop-terminal-0.1.0-2-x86_64.pkg.tar.zst
 ```
 
 After publication users can download the `.pkg.tar.zst` asset from the
 [release page](https://github.com/KananMajidzada/hop/releases) and run
-`sudo pacman -U ./hop-terminal-0.1.0-1-x86_64.pkg.tar.zst` in that directory.
+`sudo pacman -U ./hop-terminal-0.1.0-2-x86_64.pkg.tar.zst` in that directory.
 Repeat with a newer package to upgrade. Remove with `sudo pacman -R hop-terminal`.
 
 ### One-time client setup

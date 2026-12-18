@@ -1,6 +1,6 @@
 pkgname=hop-terminal
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A small, fast Wayland terminal emulator written in Hare'
 arch=('x86_64')
 url='@URL@'

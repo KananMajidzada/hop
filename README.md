@@ -1,6 +1,6 @@
 # hop
 
-                       ![hop](docs/hop.png)
+ !                      [hop](docs/hop.png)
 
 hop is a small Wayland terminal written in Hare. It opens Bash with white
 text on a black background and a thin blinking cursor.

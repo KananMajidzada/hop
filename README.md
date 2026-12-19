@@ -5,9 +5,9 @@
 hop is a small Wayland terminal written in Hare. It opens Bash with white
 text on a black background and a thin blinking cursor.
 
-## Build and run
+Build and run
 
-On Arch Linux or CachyOS:
+On Arch Linux or CachyOS (Because i use Cachy as default):
 
 ```sh
 sudo pacman -S --needed base-devel hare harec qbe wayland wayland-protocols \
@@ -21,7 +21,7 @@ To install it for your user, run `make install PREFIX="$HOME/.local"`.
 Arch users can install the package with `sudo pacman -S hop-terminal` after
 the one-time setup in [packaging/arch/README.md](packaging/arch/README.md).
 
-## Settings
+Settings
 
 hop reads `~/.config/hop/config`. For example, if you want your usual
 shell and color output:
